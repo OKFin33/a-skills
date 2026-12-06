@@ -35,24 +35,24 @@ It turns the article's core premise — *code generation is no longer the bottle
 
 | Stage | Core Action | Committed Artifact | Human Gate |
 |---|---|---|---|
-| **1. Plan** | Interview sponsor to pin down problem, scope & constraints | `intent.md` | Sponsor / PO approves entry to Design |
-| **2. Design** | Read `intent.md` + policy skills; flag risks & conflicts | `spec.md` | Owners resolve conflicts & approve Build |
-| **3. Build** | Read-only Plan Mode first; keep `<1`-page `CLAUDE.md` (two-strikes rule) & Hooks | `plan.md`, code, `CLAUDE.md` | Engineer approves `plan.md` before edits |
-| **4. Test** | Commit failing repro test first; fix code without weakening test; run CI Evals | Verbatim check output | Failing tests fixed in code, never deleted |
-| **5. Deploy** | Multi-pass `REVIEW.md` (Bugs / Security / Compliance) + release-approval Hook | PR, review findings | Separation of duties; agents stop at prod gate |
-| **6. Maintain** | Deterministic `bands.yaml` control bands (`1σ` / `2σ` / `3σ`) + triage | Diagnosis or new `intent.md` | Systemic issues restart the loop at Stage 1 |
+| **1. Plan** | Capture idea / ticket / alert with agent (`intent/` home) | `intent.md` | Product Owner reviews & approves entry to Design |
+| **2. Design** | Read `intent.md` + org policy skills; flag risks & conflicts | `spec.md` | PO resolves flagged concerns with policy owners & approves Build |
+| **3. Build** | Read-only Plan Mode first; maintain `<1`-page `CLAUDE.md`, skills, build Hooks & `verifier` subagent | `plan.md`, code & tests (the diff) | Engineer approves `plan.md` before edits; sync `plan.md` on divergence |
+| **4. Test** | Commit failing repro test first, fix code (test-edit Hook blocks weakening), attach check output; run CI Evals on config changes | Repro test, verified diff & CI Evals | Code Owner reviews PR (intent & risk) with evidence + CI Eval pass-rate gate |
+| **5. Deploy** | Multi-pass `REVIEW.md` (Bugs / Security / Compliance) + approval-gate Hooks + tiered CI/CD | PR with review findings | Separation of duties (Code Owner approves merge; release manager approves prod gate) |
+| **6. Maintain** | Deterministic `bands.yaml` (`1σ`/`2σ`/`3σ`), scheduled scans & on-call triage | Incident record / lessons, bounded PR, or new `intent.md` | Service owner / on-call triages queue; systemic issues restart at Stage 1 |
 
 ### Inspect the Package Directly
 - [`skills/asdlc-origin/SKILL.md`](skills/asdlc-origin/SKILL.md) — Core entry, stage routing, and the five inviolable principles
 - [`skills/asdlc-origin/references/stages.md`](skills/asdlc-origin/references/stages.md) — Step-by-step execution guide, governance controls, and leading/lagging metrics
-- [`skills/asdlc-origin/references/artifacts.md`](skills/asdlc-origin/references/artifacts.md) — All 8 ready-to-use templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier` subagent, release-approval Hook, `bands.yaml`)
+- [`skills/asdlc-origin/references/artifacts.md`](skills/asdlc-origin/references/artifacts.md) — 8 core templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier` subagent, release-approval Hook, `bands.yaml`)
 - [`skills/asdlc-origin/PROVENANCE.md`](skills/asdlc-origin/PROVENANCE.md) & [`SOURCES.md`](skills/asdlc-origin/SOURCES.md) — Frozen baseline boundary and attribution
 
 ### First Prompts After Installing
 
 > Use `asdlc-origin` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before writing any code.
 
-> Run `asdlc-origin` Stages 3 & 4 (Build + Test): analyze read-only and draft `plan.md` for my approval first; for this bug fix, commit a failing reproduction test before touching production code, and paste verbatim verification output.
+> Run `asdlc-origin` Stages 3 & 4 (Build + Test): analyze read-only and draft `plan.md` for my approval first; for this bug fix, commit a failing reproduction test before touching production code, and paste the literal verification output.
 
 ---
 

@@ -84,14 +84,14 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 1. Wrap complex build, test, and lint pipelines into single commands returning non-zero exit codes on failure (`make build`, `make test`, `make lint`), and document expected healthy output in the repo entry.
 2. Specify quantifiable acceptance targets (all tests green, HTTP 200 with expected payload fields, UI screenshots matching design). For UI changes, run 2–3 visual screenshot comparison rounds to converge.
 3. **Fail-first bug-fix rule**: write a failing test that reproduces the bug, verify it fails for the expected reason, **commit that failing test first**, and then fix the production code **without modifying the test file** (backstop with a Hook or review check—*fix the code, never the test*).
-4. Require verbatim command output as a prerequisite for reporting any task complete. Before handoff, run a fresh-context, read-only `verifier` subagent for unbiased cross-checking.
+4. Require literal command output as a prerequisite for reporting any task complete. Before handoff, run a fresh-context, read-only `verifier` subagent for unbiased cross-checking.
 
 ### 4.2 Continuous CI Evals
 1. Curate 20–50 real historical tasks with expected verification outcomes as an Eval suite (prompt + automated check script).
 2. Run the Eval suite non-interactively in CI on every PR touching `CLAUDE.md`, Skills, or Hooks, and on a recurring schedule.
 3. Gate configuration merges on a pass-rate threshold. **Convert every production incident into a permanent regression Eval** owned by the responsible team.
 
-**Exit criterion**: Single-command build/test/lint output is green and pasted verbatim; bug fixes leave their committed repro test unmodified; configuration PRs pass the CI Eval threshold.
+**Exit criterion**: Single-command build/test/lint output is green with literal evidence attached; bug fixes leave their committed repro test unmodified; Code Owner reviews the PR on intent and risk; configuration PRs pass the CI Eval merge threshold.
 
 **Metrics**: first-pass CI success rate on agent changes, review time per PR, change failure rate, Eval pass-rate trend, and time from production incident to permanent Eval.
 

@@ -11,6 +11,6 @@ Full attribution and licensing details live in [SOURCES.md](SOURCES.md) and [LIC
 ## Release History
 
 - **0.1.0 (2026-12-05, frozen baseline; English single-source & MIT licensed 2026-12-06)**: Distilled directly from the full published article verified on 2026-12-05 into a pure-software executable skill:
-  1. Preserves all 6 artifact-driven stages (`Plan`, `Design`, `Build`, `Test`, `Deploy`, `Maintain`), all 8 standard artifact templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier`, approval Hook, `bands.yaml`), legacy source-of-truth modes, the two-strikes rule, fail-first bug test commits, separation of duties, and control-band maintenance loops.
+  1. Preserves all 6 artifact-driven stages (`Plan`, `Design`, `Build`, `Test`, `Deploy`, `Maintain`), 8 core artifact templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier`, approval Hook, `bands.yaml`), legacy source-of-truth modes, the two-strikes rule, fail-first bug test commits, separation of duties, and control-band maintenance loops.
   2. Deliberately excludes all non-upstream extensions (no Matt Pocock techniques, no Ponytail review, no non-software generalization, no Reality Impact, no Wedge mode, and no external engine or host coupling).
   3. Maintained as a frozen baseline: revised only if Anthropic materially updates the upstream playbook; field-tested evolution lives in `asdlc`.
