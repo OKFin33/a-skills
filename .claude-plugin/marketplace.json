@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "a-skills",
+  "owner": {
+    "name": "ZaBanana",
+    "url": "https://github.com/OKFin33"
+  },
+  "metadata": {
+    "description": "Executable Agent Skills distilled from top AI engineering essays (frozen Origin baselines + field-tested editions). Unofficial.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "asdlc-origin",
+      "description": "A-SDLC Origin (v0.1.0): faithful 6-stage pure-software adaptation of Anthropic's AI-native SDLC playbook.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/asdlc-origin"
+      ]
+    }
+  ]
+}
