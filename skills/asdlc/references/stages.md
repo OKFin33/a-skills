@@ -1,4 +1,4 @@
-# 6-Stage Execution Playbook & Metrics (Faithful Origin)
+# 6-Stage Execution Playbook & Metrics (Playbook Edition)
 
 Read only the section matching your current stage. Stages connect through **versioned artifacts**: enter directly at the stage whose upstream artifact is already committed and approved.
 

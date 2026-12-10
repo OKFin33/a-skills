@@ -1,4 +1,4 @@
-# Standard Artifact Templates (Faithful Origin)
+# Standard Artifact Templates (Playbook Edition)
 
 These eight templates correspond directly to Anthropic's *The AI-native SDLC playbook*. Copy them to the repository root or change directory as indicated (when a repo has no fixed convention, place `intent.md`, `spec.md`, and `plan.md` under `intent/` or a change directory under version control alongside the code).
 

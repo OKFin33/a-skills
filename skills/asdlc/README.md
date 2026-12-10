@@ -1,27 +1,27 @@
-# A-SDLC Origin 0.1.0 (Frozen Playbook Edition)
+# A-SDLC 0.1.0 (Frozen Playbook Edition)
 
 Source playbook: [Anthropic · The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21).
 
 This skill is a **pure-software, faithful executable adaptation** of Anthropic's *The AI-native SDLC playbook*. It distills the article's 6-stage artifact loop (`Plan -> Design -> Build -> Test -> Deploy -> Maintain`) and 8 core templates into a compact package that any Markdown-capable coding agent can run directly.
 
-## Edition Routing: `asdlc-origin` vs. `asdlc`
+## Edition Routing: `asdlc` vs. `asdlc-field`
 
 > **Install only one edition per agent.** Loading both into the same skills directory causes trigger overlap on software delivery tasks.
 
-- **Choose `asdlc-origin` (this package, frozen baseline `v0.1.0`)** when you want Anthropic's original pure-software 6-stage playbook verbatim, want the lightest possible entry point, or want a frozen reference to compare against the evolved edition. This package stays **frozen** unless Anthropic materially revises the source article.
-- **Choose `asdlc` (field-tested living edition, `v0.9.0`)** when you need the full `Purpose -> [Intent] -> Spec -> [Design] -> [Plan] -> Delivery & Readout` ladder to prevent multi-round vehicle drift, want lightweight Hotfix and Wedge paths alongside full rounds, or apply the same versioned workflow to research, papers, client engagements, and mixed-stakeholder meetings (`Reality Impact`).
+- **Choose `asdlc` (this package, frozen baseline `v0.1.0`)** when you want Anthropic's original pure-software 6-stage playbook verbatim, want the lightest possible entry point, or want a frozen reference to compare against the evolved edition. This package stays **frozen** unless Anthropic materially revises the source article.
+- **Choose `asdlc-field` (field-tested living edition, `v0.9.0`)** when you need the full `Purpose -> [Intent] -> Spec -> [Design] -> [Plan] -> Delivery & Readout` ladder to prevent multi-round vehicle drift, want lightweight Hotfix and Wedge paths alongside full rounds, or apply the same versioned workflow to research, papers, client engagements, and mixed-stakeholder meetings (`Reality Impact`).
 
 ## Getting Started
 
 Point your agent at [SKILL.md](SKILL.md) and state which stage you are entering. Examples:
 
-> Use `asdlc-origin` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before any code is written.
+> Use `asdlc` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before any code is written.
 
-> An approved `intent.md` is in the repo. Run `asdlc-origin` Stage 2 (Design) against the codebase and our policy skills to produce `spec.md`, flagging all risks and policy conflicts.
+> An approved `intent.md` is in the repo. Run `asdlc` Stage 2 (Design) against the codebase and our policy skills to produce `spec.md`, flagging all risks and policy conflicts.
 
-> Run `asdlc-origin` Stages 3 & 4 (Build + Test): analyze read-only and commit `plan.md` for my approval first; for bug fixes, commit a failing reproduction test before touching production code, and paste the literal verification output.
+> Run `asdlc` Stages 3 & 4 (Build + Test): analyze read-only and commit `plan.md` for my approval first; for bug fixes, commit a failing reproduction test before touching production code, and paste the literal verification output.
 
-> Use `asdlc-origin` Stage 5 (Deploy) to draft `REVIEW.md` (Bugs / Security / Compliance passes with a nit cap) and a production release-approval Hook template for this repo.
+> Use `asdlc` Stage 5 (Deploy) to draft `REVIEW.md` (Bugs / Security / Compliance passes with a nit cap) and a production release-approval Hook template for this repo.
 
 ## Package Layout
 

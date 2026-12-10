@@ -1,19 +1,19 @@
 ---
-name: asdlc-origin
-description: Run Anthropic's faithful 6-stage AI-native software SDLC loop (Plan, Design, Build, Test, Deploy, Maintain), committing versioned artifacts (intent.md, spec.md, plan.md, CLAUDE.md, REVIEW.md, bands.yaml) to trigger each next stage with humans at high-risk gates. Use for pure-software delivery following the original playbook verbatim or benchmarking against evolved asdlc; skip for one-off Q&A or non-software work.
+name: asdlc
+description: Run Anthropic's faithful 6-stage AI-native software SDLC loop (Plan, Design, Build, Test, Deploy, Maintain), committing versioned artifacts (intent.md, spec.md, plan.md, CLAUDE.md, REVIEW.md, bands.yaml) to trigger each next stage with humans at high-risk gates. Use for pure-software delivery following the original playbook verbatim or benchmarking against evolved asdlc-field; skip for one-off Q&A or non-software work.
 license: MIT
 metadata:
   version: "0.1.0"
-  edition: "origin-frozen"
+  edition: "playbook-frozen"
 ---
 
-# A-SDLC Origin (v0.1.0 · Frozen Playbook Edition)
+# A-SDLC (v0.1.0 · Frozen Playbook Edition)
 
 Faithful executable adaptation of Anthropic's [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21).
 
 Core premise: **code generation is no longer the bottleneck; the human-speed stages flanking coding (planning, design, review/testing, deployment, and operations feedback) are.** Replace linear, handoff-heavy workflows with a **6-stage, artifact-driven loop**: each stage ends by committing a readable, auditable artifact (Markdown, code, or check output) that triggers the next stage. Agents handle drafting, implementation, self-verification, and first-pass review; humans hold the high-risk decision gates (*The loop keeps running. Human judgement stays above it.*).
 
-> **Frozen baseline**: strictly faithful to Anthropic's original playbook and scoped to pure software engineering. Revised only when the upstream article materially changes. Install either `asdlc-origin` or `asdlc` in a given agent—keep only one active.
+> **Frozen baseline**: strictly faithful to Anthropic's original playbook and scoped to pure software engineering. Revised only when the upstream article materially changes. Install either `asdlc` or `asdlc-field` in a given agent—keep only one active.
 
 ## 6-Stage Artifact Loop (Enter by Current Artifact)
 

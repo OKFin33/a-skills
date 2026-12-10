@@ -1,7 +1,0 @@
-# A-SDLC Origin 0.1.0 (Frozen Playbook Edition)
-interface:
-  display_name: "A-SDLC Origin"
-  short_description: "Frozen baseline executing Anthropic's 6-stage AI-native software SDLC artifact loop"
-  default_prompt: "Use $asdlc-origin to run Anthropic's faithful 6-stage software SDLC loop (intent.md -> spec.md -> plan.md -> test/evals -> REVIEW.md/gates -> bands.yaml)."
-policy:
-  allow_implicit_invocation: false

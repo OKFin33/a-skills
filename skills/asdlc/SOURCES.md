@@ -1,6 +1,6 @@
 # Sources and License
 
-A-SDLC Origin is an unofficial, independently authored executable method package based on a publicly published article.
+A-SDLC is an unofficial, independently authored executable method package based on a publicly published article.
 
 - **Package license**: All original writing and templates authored in this package are licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 OKFin33`).
 - **Upstream rights**: All rights to Anthropic's original article remain with Anthropic and its author. Nothing in this package grants redistribution rights to Anthropic's upstream text.

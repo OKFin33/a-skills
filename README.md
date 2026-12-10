@@ -1,15 +1,15 @@
 # A-Skills
 
-Executable Agent Skills distilled from high-signal AI engineering essays — each paired with a frozen **Origin** baseline and a battle-tested **Field** edition.
+Executable Agent Skills distilled from high-signal AI engineering essays — each shipped as a frozen **playbook edition** that follows the essay, and a **field edition** changed by real use.
 
 > **Unofficial · Not affiliated with or endorsed by Anthropic · MIT License**
 >
 > Works with Claude Code, Codex, Cursor, and any host supporting the [Agent Skills](https://agentskills.io) format. *"A-" stands for Agent.*
 
-## Install (`v0.1.0` — A-SDLC Origin)
+## Install (`v0.1.0` — A-SDLC)
 
 ```bash
-npx skills add OKFin33/a-skills --skill asdlc-origin
+npx skills add OKFin33/a-skills --skill asdlc
 ```
 
 <details>
@@ -18,16 +18,16 @@ npx skills add OKFin33/a-skills --skill asdlc-origin
 **Claude Code Marketplace**
 ```text
 /plugin marketplace add OKFin33/a-skills
-/plugin install asdlc-origin@a-skills
+/plugin install asdlc@a-skills
 ```
 
-**Manual** — copy `skills/asdlc-origin/` into your agent's skills directory (e.g., `~/.claude/skills/asdlc-origin/` or `~/.agents/skills/asdlc-origin/`).
+**Manual** — copy `skills/asdlc/` into your agent's skills directory (e.g., `~/.claude/skills/asdlc/` or `~/.agents/skills/asdlc/`).
 
 </details>
 
 ---
 
-## What's Inside: `A-SDLC Origin` (`asdlc-origin` v0.1.0)
+## What's Inside: `A-SDLC` (`asdlc` v0.1.0, playbook edition)
 
 A faithful, pure-software executable adaptation of Anthropic's [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21).
 
@@ -43,30 +43,30 @@ It turns the article's core premise — *code generation is no longer the bottle
 | **6. Maintain** | Deterministic `bands.yaml` (`1σ`/`2σ`/`3σ`), scheduled scans & on-call triage | Incident record / lessons, bounded PR, or new `intent.md` | Service owner / on-call triages queue; systemic issues restart at Stage 1 |
 
 ### Inspect the Package Directly
-- [`skills/asdlc-origin/SKILL.md`](skills/asdlc-origin/SKILL.md) — Core entry, stage routing, and the five inviolable principles
-- [`skills/asdlc-origin/references/stages.md`](skills/asdlc-origin/references/stages.md) — Step-by-step execution guide, governance controls, and leading/lagging metrics
-- [`skills/asdlc-origin/references/artifacts.md`](skills/asdlc-origin/references/artifacts.md) — 8 core templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier` subagent, release-approval Hook, `bands.yaml`)
-- [`skills/asdlc-origin/PROVENANCE.md`](skills/asdlc-origin/PROVENANCE.md) & [`SOURCES.md`](skills/asdlc-origin/SOURCES.md) — Frozen baseline boundary and attribution
+- [`skills/asdlc/SKILL.md`](skills/asdlc/SKILL.md) — Core entry, stage routing, and the five inviolable principles
+- [`skills/asdlc/references/stages.md`](skills/asdlc/references/stages.md) — Step-by-step execution guide, governance controls, and leading/lagging metrics
+- [`skills/asdlc/references/artifacts.md`](skills/asdlc/references/artifacts.md) — 8 core templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier` subagent, release-approval Hook, `bands.yaml`)
+- [`skills/asdlc/PROVENANCE.md`](skills/asdlc/PROVENANCE.md) & [`SOURCES.md`](skills/asdlc/SOURCES.md) — Frozen baseline boundary and attribution
 
 ### First Prompts After Installing
 
-> Use `asdlc-origin` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before writing any code.
+> Use `asdlc` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before writing any code.
 
-> Run `asdlc-origin` Stages 3 & 4 (Build + Test): analyze read-only and draft `plan.md` for my approval first; for this bug fix, commit a failing reproduction test before touching production code, and paste the literal verification output.
+> Run `asdlc` Stages 3 & 4 (Build + Test): analyze read-only and draft `plan.md` for my approval first; for this bug fix, commit a failing reproduction test before touching production code, and paste the literal verification output.
 
 ---
 
-## Why `-origin`? (Series Roadmap)
+## Why Two Editions? (Series Roadmap)
 
 Every essay in this repository ships as **two mutually exclusive packages** (install one at a time):
-- **`*-origin`** — Frozen faithful baseline. Strict adaptation of the original essay with zero personal extensions; updated only if the upstream article changes materially.
-- **Field edition** — Living version evolved through months of real multi-round agent runs, with explicit diffs explaining where the original hit a wall and what changed.
+- **Playbook edition** (plain name, e.g. `asdlc`) — Frozen and faithful to the original essay, with zero personal extensions; updated only if the upstream article changes materially.
+- **Field edition** (`-field` suffix, e.g. `asdlc-field`) — The version we actually run, changed through real multi-round agent work, with explicit notes on where the original hit a wall and what changed.
 
 | Release | Skill(s) | Status | Source Essay |
 |---|---|---|---|
-| `v0.1.0` | `asdlc-origin` | **Available now** | Anthropic — *The AI-native SDLC playbook* |
-| `v0.2.0` | `asdlc` (Field edition) | Next | Evolved multi-round `Purpose → Intent → Spec → Readout` + `Hotfix`/`Wedge` + `Reality Impact` |
-| `v0.3.0` | `awiki-origin`, `awiki` | Planned | Anthropic — *The components of agent memory* & `knowledge-wiki` |
+| `v0.1.0` | `asdlc` | **Available now** | Anthropic — *The AI-native SDLC playbook* |
+| `v0.2.0` | `asdlc-field` | Next | Evolved multi-round `Purpose → Intent → Spec → Readout` + `Hotfix`/`Wedge` + `Reality Impact` |
+| `v0.3.0` | `awiki`, `awiki-field` | Planned | Anthropic — *The components of agent memory* & `knowledge-wiki` |
 
 ---
 
