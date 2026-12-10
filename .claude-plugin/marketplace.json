@@ -7,9 +7,18 @@
   },
   "metadata": {
     "description": "Executable Agent Skills distilled from top AI engineering essays (frozen playbook editions + field editions). Unofficial.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
+    {
+      "name": "asdlc-field",
+      "description": "A-SDLC Field (v0.9.0, field edition): multi-round versioned workflow with Purpose, Hotfix/Wedge sizing, Intake, Reality Impact, and Readout.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/asdlc-field"
+      ]
+    },
     {
       "name": "asdlc",
       "description": "A-SDLC (v0.1.0, playbook edition): faithful 6-stage pure-software adaptation of Anthropic's AI-native SDLC playbook.",

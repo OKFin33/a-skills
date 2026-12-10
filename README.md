@@ -6,72 +6,77 @@ Executable Agent Skills distilled from high-signal AI engineering essays — eac
 >
 > Works with Claude Code, Codex, Cursor, and any host supporting the [Agent Skills](https://agentskills.io) format. *"A-" stands for Agent.*
 
-## Install (`v0.1.0` — A-SDLC)
+## Install (`A-SDLC`: Choose One Edition)
+
+> **Install only one edition per agent.** Loading both `asdlc` and `asdlc-field` into the same skills directory causes trigger overlap on software delivery tasks.
 
 ```bash
+# Field edition (living, multi-round) — v0.9.0
+npx skills add OKFin33/a-skills --skill asdlc-field
+
+# Playbook edition (frozen, faithful to Anthropic's article) — v0.1.0
 npx skills add OKFin33/a-skills --skill asdlc
 ```
 
 <details>
 <summary>Other installation options (Claude Code plugin / manual copy)</summary>
 
-**Claude Code Marketplace**
+**Claude Code Marketplace** (install either `asdlc-field` or `asdlc`, not both)
 ```text
 /plugin marketplace add OKFin33/a-skills
+/plugin install asdlc-field@a-skills
+# or:
 /plugin install asdlc@a-skills
 ```
 
-**Manual** — copy `skills/asdlc/` into your agent's skills directory (e.g., `~/.claude/skills/asdlc/` or `~/.agents/skills/asdlc/`).
+**Manual** — copy either `skills/asdlc-field/` or `skills/asdlc/` into your agent's skills directory (e.g., `~/.claude/skills/` or `~/.agents/skills/`).
 
 </details>
 
 ---
 
-## What's Inside: `A-SDLC` (`asdlc` v0.1.0, playbook edition)
+## Playbook vs. Field: Where the Playbook Hit a Wall
 
-A faithful, pure-software executable adaptation of Anthropic's [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21).
+Anthropic's [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21) nails single-round pure-software delivery: `asdlc` preserves that 6-stage loop (`Plan → Design → Build → Test → Deploy → Maintain`) and its 8 core templates verbatim.
 
-It turns the article's core premise — *code generation is no longer the bottleneck; the human-speed stages flanking coding are* — into a **6-stage, versioned-artifact loop** that any coding agent can execute directly, with humans holding high-risk gates:
+Running it across multi-round work surfaced four recurring walls. `asdlc-field` (field edition `v0.9.0`) keeps the versioned-artifact discipline intact while changing four specific layers — every claim links straight to the skill file:
 
-| Stage | Core Action | Committed Artifact | Human Gate |
-|---|---|---|---|
-| **1. Plan** | Capture idea / ticket / alert with agent (`intent/` home) | `intent.md` | Product Owner reviews & approves entry to Design |
-| **2. Design** | Read `intent.md` + org policy skills; flag risks & conflicts | `spec.md` | PO resolves flagged concerns with policy owners & approves Build |
-| **3. Build** | Read-only Plan Mode first; maintain `<1`-page `CLAUDE.md`, skills, build Hooks & `verifier` subagent | `plan.md`, code & tests (the diff) | Engineer approves `plan.md` before edits; sync `plan.md` on divergence |
-| **4. Test** | Commit failing repro test first, fix code (test-edit Hook blocks weakening), attach check output; run CI Evals on config changes | Repro test, verified diff & CI Evals | Code Owner reviews PR (intent & risk) with evidence + CI Eval pass-rate gate |
-| **5. Deploy** | Multi-pass `REVIEW.md` (Bugs / Security / Compliance) + approval-gate Hooks + tiered CI/CD | PR with review findings | Separation of duties (Code Owner approves merge; release manager approves prod gate) |
-| **6. Maintain** | Deterministic `bands.yaml` (`1σ`/`2σ`/`3σ`), scheduled scans & on-call triage | Incident record / lessons, bounded PR, or new `intent.md` | Service owner / on-call triages queue; systemic issues restart at Stage 1 |
-
-### Inspect the Package Directly
-- [`skills/asdlc/SKILL.md`](skills/asdlc/SKILL.md) — Core entry, stage routing, and the five inviolable principles
-- [`skills/asdlc/references/stages.md`](skills/asdlc/references/stages.md) — Step-by-step execution guide, governance controls, and leading/lagging metrics
-- [`skills/asdlc/references/artifacts.md`](skills/asdlc/references/artifacts.md) — 8 core templates (`intent.md`, `spec.md` prompt, `plan.md`, `CLAUDE.md`, `REVIEW.md`, `verifier` subagent, release-approval Hook, `bands.yaml`)
-- [`skills/asdlc/PROVENANCE.md`](skills/asdlc/PROVENANCE.md) & [`SOURCES.md`](skills/asdlc/SOURCES.md) — Frozen baseline boundary and attribution
-
-### First Prompts After Installing
-
-> Use `asdlc` Stage 1 (Plan) to interview me on this feature and produce a committable `intent.md` before writing any code.
-
-> Run `asdlc` Stages 3 & 4 (Build + Test): analyze read-only and draft `plan.md` for my approval first; for this bug fix, commit a failing reproduction test before touching production code, and paste the literal verification output.
+| Where the Playbook Hit a Wall | How `asdlc-field` (field) Changed It | Inspect Source |
+|---|---|---|
+| **Multi-round direction drift**: per-change `intent.md` works for one feature, but after 3+ rounds the repo ends up patching an outdated shell | Splits repo-unique, slowest-changing `PURPOSE.md` (Real Bet, Re-shelling Test, Conflict Tie-breakers, Hard Red Lines) from optional per-round `changes/<round>/intent.md` | [`purpose-stage.md`](skills/asdlc-field/references/purpose-stage.md) · [`intent-stage.md`](skills/asdlc-field/references/intent-stage.md) |
+| **Heavy ceremony on small fixes & probes**: running a full 6-stage loop for a routine fix or 1-day feasibility check adds drag | Explicit 3-tier sizing by gap: in-place `Hotfix`, thin falsifiable `Wedge` straight to `Readout`, and full `changes/<round>/` round | [`SKILL.md`](skills/asdlc-field/SKILL.md) · [`delivery-stage.md`](skills/asdlc-field/references/delivery-stage.md) |
+| **Planning & review bloat**: ad-hoc splits and unpruned abstractions accumulate hidden coupling across rounds | Adds `pin / point / delegate` planning, dependency-ordered spec alignment, complexity pruning, and 4-way `Readout` exit checking outcomes against `Intent` & `Purpose` | [`spec-stage.md`](skills/asdlc-field/references/spec-stage.md) · [`plan-stage.md`](skills/asdlc-field/references/plan-stage.md) |
+| **Meetings, clients & non-code work**: pure-software CI loops cannot absorb mixed meeting notes, stakeholder reviews, or research/paper projects | Adds cross-cutting `Intake` layer routing and pairs `GitHub` with `Reality Impact` (4-way meeting triage, `Noticing pass`, `Outbound Pack`, 4-state delivery) | [`intake.md`](skills/asdlc-field/references/intake.md) · [`reality-impact.md`](skills/asdlc-field/references/reality-impact.md) · [`github.md`](skills/asdlc-field/references/github.md) |
 
 ---
 
-## Why Two Editions? (Series Roadmap)
+## Which Edition Should You Install?
 
-Every essay in this repository ships as **two mutually exclusive packages** (install one at a time):
-- **Playbook edition** (plain name, e.g. `asdlc`) — Frozen and faithful to the original essay, with zero personal extensions; updated only if the upstream article changes materially.
-- **Field edition** (`-field` suffix, e.g. `asdlc-field`) — The version we actually run, changed through real multi-round agent work, with explicit notes on where the original hit a wall and what changed.
+- **Choose [`asdlc`](skills/asdlc/README.md) (`v0.1.0`, frozen playbook edition)** if you want Anthropic's pure-software 6-stage playbook (`intent.md` → `spec.md` → `plan.md` → repro test & CI Evals → `REVIEW.md` PR → `bands.yaml` / incident record) with its 8 core templates and zero extra extensions, or want a clean baseline to compare against.
+- **Choose [`asdlc-field`](skills/asdlc-field/README.md) (`v0.9.0`, living field edition)** if you run multi-round projects where direction drifts across iterations, want `Hotfix` and thin `Wedge` paths alongside full rounds, or apply versioned artifact discipline to research, papers, client engagements, and mixed meetings.
+
+### First Prompts After Installing (`asdlc-field`)
+
+> Use `asdlc-field` to establish this project's `PURPOSE.md` and a thin `Wedge` spec for our first falsifiable bet — do not start implementation yet.
+
+> Process today's mixed meeting notes with `asdlc-field` `Reality Impact` and `Intake`: run 4-way triage, route items to the right layer without restarting active work, and draft an `Outbound Pack` for the partner team.
+
+*(Looking for `asdlc` prompts and the full 6-stage table? See [`skills/asdlc/README.md`](skills/asdlc/README.md) and [`skills/asdlc/SKILL.md`](skills/asdlc/SKILL.md).)*
+
+---
+
+## Series Roadmap
 
 | Release | Skill(s) | Status | Source Essay |
 |---|---|---|---|
-| `v0.1.0` | `asdlc` | **Available now** | Anthropic — *The AI-native SDLC playbook* |
-| `v0.2.0` | `asdlc-field` | Next | Evolved multi-round `Purpose → Intent → Spec → Readout` + `Hotfix`/`Wedge` + `Reality Impact` |
+| `v0.1.0` | `asdlc` | **Shipped** | Anthropic — *The AI-native SDLC playbook* (frozen baseline) |
+| `v0.2.0` | `asdlc-field` | **Shipped** | Field-tested evolution (`Purpose` / `Hotfix` & `Wedge` / `Reality Impact` / `Readout`) |
 | `v0.3.0` | `awiki`, `awiki-field` | Planned | Anthropic — *The components of agent memory* & `knowledge-wiki` |
 
 ---
 
 ## License & Author
 
-Original skill packaging and documentation are licensed under the [MIT License](LICENSE). All upstream essays remain the property of their respective authors and publishers; see each package's `SOURCES.md`.
+Original skill packaging and documentation are licensed under the [MIT License](LICENSE). All upstream essays and referenced third-party methods remain the property of their respective authors; see each package's `SOURCES.md` and `third-party/` notes.
 
 Built by **ZaBanana** ([@OKFin333 on X](https://x.com/OKFin333)) — field notes, trade-offs, and release devlogs are posted there.

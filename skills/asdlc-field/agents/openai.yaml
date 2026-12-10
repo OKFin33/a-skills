@@ -1,0 +1,7 @@
+# A-SDLC Field 0.9.0
+interface:
+  display_name: "A-SDLC Field"
+  short_description: "SWE-modeled iterative workflow for long-running formal work: software, research, client delivery, and reality encounters"
+  default_prompt: "Use $asdlc-field for this long-running formal work: anchor Purpose, frame round Intent and Spec, process Reality Impact and Intake, and close with Delivery and Readout."
+policy:
+  allow_implicit_invocation: true
