@@ -1,6 +1,6 @@
 # 6-Stage Execution Playbook & Metrics (Playbook Edition)
 
-Read only the section matching your current stage. Stages connect through **versioned artifacts**: enter directly at the stage whose upstream artifact is already committed and approved.
+Read only the section matching your current stage. Stages connect through versioned artifacts: enter directly at the stage whose upstream artifact is already committed and approved.
 
 ---
 
@@ -30,7 +30,7 @@ Read only the section matching your current stage. Stages connect through **vers
 
 **Steps**:
 1. Attach the approved `intent.md` and load all applicable organizational policy Skills.
-2. Prompt the agent against the existing codebase to produce an engineering-ready `spec.md`, **explicitly listing every area of concern and every policy conflict** (see [the `spec.md` prompt template](artifacts.md#2-specmd-generation-prompt)).
+2. Prompt the agent against the existing codebase to produce an engineering-ready `spec.md`, listing each area of concern and each policy conflict (see [the `spec.md` prompt template](artifacts.md#2-specmd-generation-prompt)).
 3. Verify that `spec.md` directly resolves the `intent.md` problem and that every open question is either answered or explicitly carried forward.
 4. Resolve every flagged concern with the relevant policy owner before handing off to engineering; for frontend interactions, iterate on a prototype first when helpful.
 5. Commit `spec.md` alongside `intent.md`.
@@ -51,8 +51,8 @@ Read only the section matching your current stage. Stages connect through **vers
 ### 3.1 Plan Mode First (`plan.md`)
 1. Inspect the codebase, `intent.md`, and `spec.md` in read-only Plan Mode (zero file edits).
 2. Draft `plan.md` (see [the `plan.md` template](artifacts.md#3-planmd)) specifying changed files, order of work, risks, and verifiable proof.
-3. Stress-test the plan: **What could break? Which step carries the highest risk? What alternatives were rejected?** Iterate until an engineer who never saw the chat can implement from `plan.md` alone.
-4. Commit the approved `plan.md` as the audit baseline before writing code. Whenever implementation diverges from the plan, **update `plan.md` in the same commit**.
+3. Stress-test the plan: What could break? Which step carries the highest risk? What alternatives were rejected? Iterate until an engineer who never saw the chat can implement from `plan.md` alone.
+4. Commit the approved `plan.md` as the audit baseline before writing code. Whenever implementation diverges from the plan, update `plan.md` in the same commit.
 5. Enable auto-accept / auto mode for routine changes only after repo rules, Skills, Hooks, and local tests are mature and blast radius is bounded—shifting human attention to post-run artifact review.
 
 ### 3.2 Legacy Source of Truth
@@ -62,12 +62,12 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 - **Minimum baseline (bidirectional links)**: each Markdown artifact records the external ticket ID, and each external ticket records the corresponding commit SHA.
 
 ### 3.3 `CLAUDE.md` (Repo Context), Skills, and Build-Time Hooks
-- **Repo entry (`CLAUDE.md` or host equivalent)**: keep under **one page**—only Day-1 build/test/lint commands, core conventions, directory layout, and frequent pitfalls (see [the `CLAUDE.md` template](artifacts.md#4-claudemd-and-verification-block)). Enforce the **two-strikes rule**: when an agent makes the same mistake twice, codify the correction in the repo entry and commit it via PR.
+- **Repo entry (`CLAUDE.md` or host equivalent)**: keep under one page—only Day-1 build/test/lint commands, core conventions, directory layout, and frequent pitfalls (see [the `CLAUDE.md` template](artifacts.md#4-claudemd-and-verification-block)). Enforce the two-strikes rule: when an agent makes the same mistake twice, codify the correction in the repo entry and commit it via PR.
 - **Skills (advisory organizational knowledge)**: package cross-repo policies (such as API security standards) as `SKILL.md` files with clear trigger descriptions, owned and signed off by policy owners. Keep single-repo basics in the repo entry rather than spawning extra Skills.
-- **Build-time Hooks (deterministic guardrails)**: Skills reduce violations; **Hooks enforce non-negotiable rules**—blocking edits to frozen/generated paths, auto-formatting/linting on edit, and preventing secrets from entering diffs. Keep build-time Hooks fast and scoped to modified files; reserve human-approval gates for Stage 5 so parallel coding stays unblocked.
+- **Build-time Hooks (deterministic guardrails)**: Skills reduce violations; Hooks enforce non-negotiable rules—blocking edits to frozen/generated paths, auto-formatting/linting on edit, and preventing secrets from entering diffs. Keep build-time Hooks fast and scoped to modified files; reserve human-approval gates for Stage 5 so parallel coding stays unblocked.
 
 ### 3.4 Parallel Sessions and Subagents
-- Split non-overlapping tasks from `plan.md` into isolated git worktrees (start with 2–3 streams; cap at **what one engineer can review thoroughly**). Keep tasks that touch the same files sequential in a single session.
+- Split non-overlapping tasks from `plan.md` into isolated git worktrees (start with 2–3 streams; cap at what one engineer can review thoroughly). Keep tasks that touch the same files sequential in a single session.
 - Package recurring tasks as version-controlled subagents with isolated context and minimal tool allowlists (e.g., read-only `verifier`, code simplifier, codebase researcher; see [the `verifier` template](artifacts.md#6-verifier-subagent)).
 
 **Exit criterion**: `plan.md` is approved before code edits, final code matches `plan.md` (updated in-commit if changed), and local checks pass.
@@ -83,13 +83,13 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 ### 4.1 Agent Self-Verification Loop
 1. Wrap complex build, test, and lint pipelines into single commands returning non-zero exit codes on failure (`make build`, `make test`, `make lint`), and document expected healthy output in the repo entry.
 2. Specify quantifiable acceptance targets (all tests green, HTTP 200 with expected payload fields, UI screenshots matching design). For UI changes, run 2–3 visual screenshot comparison rounds to converge.
-3. **Fail-first bug-fix rule**: write a failing test that reproduces the bug, verify it fails for the expected reason, **commit that failing test first**, and then fix the production code **without modifying the test file** (backstop with a Hook or review check—*fix the code, never the test*).
+3. **Fail-first bug-fix rule**: write a failing test that reproduces the bug, verify it fails for the expected reason, commit that failing test first, and then fix the production code without modifying the test file (backstop with a Hook or review check—*fix the code, never the test*).
 4. Require literal command output as a prerequisite for reporting any task complete. Before handoff, run a fresh-context, read-only `verifier` subagent for unbiased cross-checking.
 
 ### 4.2 Continuous CI Evals
 1. Curate 20–50 real historical tasks with expected verification outcomes as an Eval suite (prompt + automated check script).
 2. Run the Eval suite non-interactively in CI on every PR touching `CLAUDE.md`, Skills, or Hooks, and on a recurring schedule.
-3. Gate configuration merges on a pass-rate threshold. **Convert every production incident into a permanent regression Eval** owned by the responsible team.
+3. Gate configuration merges on a pass-rate threshold. Convert every production incident into a permanent regression Eval owned by the responsible team.
 
 **Exit criterion**: Single-command build/test/lint output is green with literal evidence attached; bug fixes leave their committed repro test unmodified; Code Owner reviews the PR on intent and risk; configuration PRs pass the CI Eval merge threshold.
 
@@ -99,7 +99,7 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 
 ## Stage 5 — Deploy (Bidirectional AI PR Review, Approval Hooks & Tiered CI/CD)
 
-**Shift**: Replace line-by-line manual reading of entire diffs with consistent multi-pass agent review so human reviewers focus on intent alignment and risk tolerance; enforce through Hooks and tiered credentials that **agents prepare up to the production gate and stop there**.
+**Shift**: Replace line-by-line manual reading of entire diffs with consistent multi-pass agent review so human reviewers focus on intent alignment and risk tolerance; enforce through Hooks and tiered credentials that agents prepare up to the production gate and stop there.
 
 ### 5.1 PR Review Loop (`REVIEW.md`)
 1. Tech Lead maintains `REVIEW.md` at the repo root (see [the `REVIEW.md` template](artifacts.md#5-reviewmd)) defining required passes (`Bugs`, `Security`, `Compliance` against `spec.md` and `plan.md`), the `Important` vs. `Nit` boundary, a nit cap (e.g., max 5), and skip lists (generated directories, CI-enforced checks).
@@ -114,8 +114,8 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 ### 5.3 Sandboxed CI/CD & Rehearsed Rollback
 1. Start CI agents with read-only judgment tasks (diagnosing failed builds, classifying flaky tests, drafting changelogs) before enabling write tasks behind branch protection (fixing lint, updating generated docs, addressing review comments). Always target branches and PRs—never push directly to the default branch.
 2. Run CI agents in sandboxed containers with short-lived, least-privilege credentials and no standing production secrets; expose deploy, query, and rollback as environment-scoped allowlisted tools.
-3. Tier autonomy by environment: dev deploys freely -> staging is semi-controlled -> **prod is prepared by the agent, authorized by a human release owner, and strictly verified by Hook**.
-4. **Make rollback the most thoroughly rehearsed single-command path in the pipeline**, exercised regularly in staging so Stage 6 automation can invoke it reliably.
+3. Tier autonomy by environment: dev deploys freely -> staging is semi-controlled -> prod is prepared by the agent, authorized by a human release owner, and verified by Hook.
+4. Make rollback the most thoroughly rehearsed single-command path in the pipeline, exercised regularly in staging so Stage 6 automation can invoke it reliably.
 
 **Exit criterion**: `REVIEW.md` passes are addressed, human Code Owner approves the PR, and production deployment proceeds only with verified human release authorization.
 
@@ -128,7 +128,7 @@ When a team uses Jira, requirements tools, Figma, or change-approval boards, dec
 **Shift**: Replace reactive human alert watching with deterministic scripts that detect baseline drift and invoke agents automatically within tiered authority—routing bounded fixes to PR review and systemic issues back to Stage 1 `intent.md`.
 
 ### 6.1 Deterministic Control-Band Loop (`bands.yaml`)
-1. Choose metrics with stable rolling baselines (CI test failure rate, post-deploy 5xx rate, PR cycle time) and implement **purely deterministic, unit-tested detection scripts with zero model calls** (e.g., 30-day rolling mean/standard deviation + Western Electric rules to catch both spikes and slow drift).
+1. Choose metrics with stable rolling baselines (CI test failure rate, post-deploy 5xx rate, PR cycle time) and implement deterministic, unit-tested detection scripts with zero model calls (e.g., 30-day rolling mean/standard deviation + Western Electric rules to catch both spikes and slow drift).
 2. Configure tiered actions in versioned `bands.yaml` (see [the `bands.yaml` template](artifacts.md#8-control-band-configuration-bandsyaml)):
    - **`1σ`**: log only;
    - **`2σ`**: invoke a stateless, read-only agent to diagnose root cause;
