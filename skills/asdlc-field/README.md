@@ -2,16 +2,16 @@
 
 Upstream inspiration: [Anthropic · The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 
-When you hand a medium- or long-term formal work (software by default; also research, papers, client delivery, or open-source projects) to an agent, A-SDLC Field lets the agent run it through **versioned software iteration**: a slow-changing `Purpose`, optional per-round `Intent`, disambiguated `Spec`, independent review, verifiable delivery, and symmetric interfaces to both the human world (`Reality Impact`) and code platforms (`GitHub`).
+Open a project you already work on. Tell your agent what you want to accomplish and where to stop. It uses the existing files, updates the work and records the decisions and open questions you’ll need next time.
 
-You own `Purpose`, key trade-offs, experience judgment, and takeover at any time; the agent owns investigation, drafting, verification, continuity, and external interface packs. **Read only the reference matching the current gap.**
+When something changes, bring the new material back to the same project. Your agent can check it against earlier decisions, revise the affected work and ask you about any trade-offs still open.
 
 ## Edition Routing: `asdlc-field` vs. `asdlc`
 
 > **Install only one edition per agent.** Loading both into the same skills directory causes trigger overlap on software delivery tasks.
 
 - **Choose `asdlc-field` (this package, living edition `v0.9.0`)** when you want the full `Purpose -> [Intent] -> Spec -> [Design] -> [Plan] -> Delivery & Readout` ladder to prevent multi-round vehicle drift, need lightweight `Hotfix` and `Wedge` paths alongside full rounds, or apply versioned engineering discipline to research, papers, client engagements, and mixed-stakeholder meetings (`Reality Impact`).
-- **Choose `asdlc` (frozen baseline `v0.1.0`)** when you want Anthropic's original pure-software 6-stage playbook (`Plan -> Design -> Build -> Test -> Deploy -> Maintain`) with its 8 verbatim templates and zero extra extensions, or want a frozen reference to compare against `asdlc-field`.
+- **Choose `asdlc` (frozen baseline `v0.1.0`)** when you want Anthropic's original pure-software 6-stage playbook (`Plan -> Design -> Build -> Test -> Deploy -> Maintain`) with its 8 core templates and zero extra extensions, or want a frozen reference to compare against `asdlc-field`.
 
 ## Faithful Core vs. Field-Tested Evolution
 

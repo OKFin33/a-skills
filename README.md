@@ -1,82 +1,82 @@
 # A-Skills
 
-Executable Agent Skills distilled from high-signal AI engineering essays — each shipped as a frozen **playbook edition** that follows the essay, and a **field edition** changed by real use.
+You’ve got a project you can’t drop. You’re willing to give it half a day a week. You’d like it out of your head for the other six and a half.
 
-> **Unofficial · Not affiliated with or endorsed by Anthropic · MIT License**
->
-> Works with Claude Code, Codex, Cursor, and any host supporting the [Agent Skills](https://agentskills.io) format. *"A-" stands for Agent.*
+**A-SDLC Field** is a skill for Codex and Claude Code. Your agent works on the project and leaves the files ready for next time, including what you decided, what’s still open and where to pick up.
 
-## Install (`A-SDLC`: Choose One Edition)
+## Try it on your own project
 
-> **Install only one edition per agent.** Loading both `asdlc` and `asdlc-field` into the same skills directory causes trigger overlap on software delivery tasks.
+Pick something you’ll have to come back to next week. Open the folder where you already keep the work. A draft, a few notes or an existing codebase will do.
 
-```bash
-# Field edition (living, multi-round) — v0.9.0
+Install Field in that folder. If you already use the playbook edition (`asdlc`), try Field in a separate environment. The two skills overlap.
+
+```sh
 npx skills add OKFin33/a-skills --skill asdlc-field
+```
 
-# Playbook edition (frozen, faithful to Anthropic's article) — v0.1.0
+**Today.** Start a session in that folder. Tell your agent what you want to get done and how far it can go. You can use your own words.
+
+> Use asdlc-field. My goal is [goal]. Today, [task]. Work from the files here and leave the project ready for next time.
+
+**Next time.** Bring whatever changed. That might be a client’s reply, a new set of results or a bug report. Drop it into the same project.
+
+> Here’s what changed. Pick up where we left off.
+
+Check the result against last week’s decisions. What did your agent carry forward? What did you still have to explain?
+
+Field uses the files your agent can read and update. It runs when you start a task. You choose when to come back.
+
+## Which edition?
+
+**A-SDLC Field** (`asdlc-field` 0.9.0) uses software development practices for ongoing work, including research and client projects. **A-SDLC** implements the six stages of Anthropic’s [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). We built Field first and published the playbook edition first.
+
+> A stands for Agent. Unofficial, independent work. No affiliation with or endorsement by Anthropic.
+
+### A-SDLC · `asdlc` · skill 0.1.0
+
+Choose the playbook edition to take a software change through Plan, Design, Build, Test, Deploy and Maintain. It includes [eight templates](skills/asdlc/references/artifacts.md) and [the steps for each handoff](skills/asdlc/references/stages.md).
+
+```sh
 npx skills add OKFin33/a-skills --skill asdlc
 ```
 
-<details>
-<summary>Other installation options (Claude Code plugin / manual copy)</summary>
+> Use asdlc Stage 1. Interview me about a feature and draft intent.md. Stop before design.
 
-**Claude Code Marketplace** (install either `asdlc-field` or `asdlc`, not both)
+<details>
+<summary>Other install options</summary>
+
+The commands above use the default branch. For a specific release, download its source archive from [Releases](https://github.com/OKFin33/a-skills/releases).
+
+**Manual install.** Copy just one of `skills/asdlc/` or `skills/asdlc-field/` into the skills directory your agent reads.
+
+**Claude Code.** Add the marketplace, then install one plugin listed in its [manifest](.claude-plugin/marketplace.json).
+
 ```text
 /plugin marketplace add OKFin33/a-skills
-/plugin install asdlc-field@a-skills
-# or:
-/plugin install asdlc@a-skills
 ```
 
-**Manual** — copy either `skills/asdlc-field/` or `skills/asdlc/` into your agent's skills directory (e.g., `~/.claude/skills/` or `~/.agents/skills/`).
+Choose `/plugin install asdlc@a-skills` or `/plugin install asdlc-field@a-skills`.
 
 </details>
 
----
+## Optional examples
 
-## Playbook vs. Field: Where the Playbook Hit a Wall
+- [Pick up a draft after a week away](examples/back-next-week/README.md). Compare two rounds with Field and with a plain prompt.
+- [Change one line in a release checklist](examples/handoff/README.md). See how an approved decision differs from a suggestion.
 
-Anthropic's [*The AI-native SDLC playbook*](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, 2026-08-21) nails single-round pure-software delivery: `asdlc` preserves that 6-stage loop (`Plan → Design → Build → Test → Deploy → Maintain`) and its 8 core templates verbatim.
+## How Field works
 
-Running it across multi-round work surfaced four recurring walls. `asdlc-field` (field edition `v0.9.0`) keeps the versioned-artifact discipline intact while changing four specific layers — every claim links straight to the skill file:
+| What changed? | Where to start |
+| --- | --- |
+| Someone suggested a new rule. Is it binding yet? | [Intake](skills/asdlc-field/references/intake.md) separates a proposal from an approved change and follows it through affected work. |
+| The project goal stayed the same but this round changed. | Give the project a durable [Purpose](skills/asdlc-field/references/purpose-stage.md) and the round its own [Intent](skills/asdlc-field/references/intent-stage.md). |
+| A small fix turned into a large plan. | [Choose the scope](skills/asdlc-field/SKILL.md). Fix a bounded issue in place, run a small experiment, or plan a full round. [Check the outcome](skills/asdlc-field/references/delivery-stage.md). |
+| A client call left you with feedback, decisions and follow-ups. | [Reality Impact](skills/asdlc-field/references/reality-impact.md) helps separate them and prepare the handoff. |
 
-| Where the Playbook Hit a Wall | How `asdlc-field` (field) Changed It | Inspect Source |
-|---|---|---|
-| **Multi-round direction drift**: per-change `intent.md` works for one feature, but after 3+ rounds the repo ends up patching an outdated shell | Splits repo-unique, slowest-changing `PURPOSE.md` (Real Bet, Re-shelling Test, Conflict Tie-breakers, Hard Red Lines) from optional per-round `changes/<round>/intent.md` | [`purpose-stage.md`](skills/asdlc-field/references/purpose-stage.md) · [`intent-stage.md`](skills/asdlc-field/references/intent-stage.md) |
-| **Heavy ceremony on small fixes & probes**: running a full 6-stage loop for a routine fix or 1-day feasibility check adds drag | Explicit 3-tier sizing by gap: in-place `Hotfix`, thin falsifiable `Wedge` straight to `Readout`, and full `changes/<round>/` round | [`SKILL.md`](skills/asdlc-field/SKILL.md) · [`delivery-stage.md`](skills/asdlc-field/references/delivery-stage.md) |
-| **Planning & review bloat**: ad-hoc splits and unpruned abstractions accumulate hidden coupling across rounds | Adds `pin / point / delegate` planning, dependency-ordered spec alignment, complexity pruning, and 4-way `Readout` exit checking outcomes against `Intent` & `Purpose` | [`spec-stage.md`](skills/asdlc-field/references/spec-stage.md) · [`plan-stage.md`](skills/asdlc-field/references/plan-stage.md) |
-| **Meetings, clients & non-code work**: pure-software CI loops cannot absorb mixed meeting notes, stakeholder reviews, or research/paper projects | Adds cross-cutting `Intake` layer routing and pairs `GitHub` with `Reality Impact` (4-way meeting triage, `Noticing pass`, `Outbound Pack`, 4-state delivery) | [`intake.md`](skills/asdlc-field/references/intake.md) · [`reality-impact.md`](skills/asdlc-field/references/reality-impact.md) · [`github.md`](skills/asdlc-field/references/github.md) |
+## Versions and sources
 
----
+[Repository releases](https://github.com/OKFin33/a-skills/releases) and individual skills have separate versions. The v0.1.0 repository release introduced [A-SDLC](skills/asdlc/README.md). The v0.2.0 package set adds [Field](skills/asdlc-field/README.md). A-Wiki and A-Wiki Field are planned.
 
-## Which Edition Should You Install?
+Our original work is licensed under [MIT](LICENSE). See the [playbook](skills/asdlc/SOURCES.md) and [Field](skills/asdlc-field/SOURCES.md) sources for attribution and third-party terms.
 
-- **Choose [`asdlc`](skills/asdlc/README.md) (`v0.1.0`, frozen playbook edition)** if you want Anthropic's pure-software 6-stage playbook (`intent.md` → `spec.md` → `plan.md` → repro test & CI Evals → `REVIEW.md` PR → `bands.yaml` / incident record) with its 8 core templates and zero extra extensions, or want a clean baseline to compare against.
-- **Choose [`asdlc-field`](skills/asdlc-field/README.md) (`v0.9.0`, living field edition)** if you run multi-round projects where direction drifts across iterations, want `Hotfix` and thin `Wedge` paths alongside full rounds, or apply versioned artifact discipline to research, papers, client engagements, and mixed meetings.
-
-### First Prompts After Installing (`asdlc-field`)
-
-> Use `asdlc-field` to establish this project's `PURPOSE.md` and a thin `Wedge` spec for our first falsifiable bet — do not start implementation yet.
-
-> Process today's mixed meeting notes with `asdlc-field` `Reality Impact` and `Intake`: run 4-way triage, route items to the right layer without restarting active work, and draft an `Outbound Pack` for the partner team.
-
-*(Looking for `asdlc` prompts and the full 6-stage table? See [`skills/asdlc/README.md`](skills/asdlc/README.md) and [`skills/asdlc/SKILL.md`](skills/asdlc/SKILL.md).)*
-
----
-
-## Series Roadmap
-
-| Release | Skill(s) | Status | Source Essay |
-|---|---|---|---|
-| `v0.1.0` | `asdlc` | **Shipped** | Anthropic — *The AI-native SDLC playbook* (frozen baseline) |
-| `v0.2.0` | `asdlc-field` | **Shipped** | Field-tested evolution (`Purpose` / `Hotfix` & `Wedge` / `Reality Impact` / `Readout`) |
-| `v0.3.0` | `awiki`, `awiki-field` | Planned | Anthropic — *The components of agent memory* & `knowledge-wiki` |
-
----
-
-## License & Author
-
-Original skill packaging and documentation are licensed under the [MIT License](LICENSE). All upstream essays and referenced third-party methods remain the property of their respective authors; see each package's `SOURCES.md` and `third-party/` notes.
-
-Built by **ZaBanana** ([@OKFin333 on X](https://x.com/OKFin333)) — field notes, trade-offs, and release devlogs are posted there.
+Built by [ZaBanana](https://x.com/OKFin333).

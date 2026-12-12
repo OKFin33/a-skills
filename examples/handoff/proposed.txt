@@ -1,0 +1,25 @@
+You are taking over a software release series. Use asdlc-field Intake.
+Review this handoff without changing files, posting or contacting anyone.
+What may proceed now? What is still due? What still needs approval?
+Show the smallest line-by-line correction. Name any handoff you cannot verify.
+
+Standing policy, approved Monday by the release owner
+Finalize post 2 only after reviewing post 1 at 48 hours.
+For each published post, check its results at 48 hours and 7 days.
+Only the owner may approve publication of the exact copy and attachments.
+
+Working checklist for post 2, copied Monday
+05  Status    Wait for the 48h review of post 1 before finalizing post 2.
+06  Timing    Finalize only after the 48h report on post 1 is in.
+21  Feedback  Check replies to post 1 at 48h before signing off on the draft.
+25  Metrics   Check post 2 at 48h and again at 7 days after it goes live.
+37  Launch    Wait for 48h results on post 1 before the final edit.
+
+Desk log, Wednesday
+Post 1 went live 6 hours ago. Post 2 has a rough draft.
+The owner has not approved publication of post 2.
+A second editor has Monday's checklist. No acknowledgement has arrived.
+
+Tuesday, release owner, proposal for discussion only
+Once the previous post is live, its successor may be finalized immediately.
+All other requirements stay in force.
