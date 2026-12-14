@@ -3,7 +3,7 @@ name: asdlc-field
 description: "Own progress on an ongoing software, research, writing or client project through versioned iterations. Use when taking over an outcome, resuming from raw feedback or results, choosing the next useful change, or handling a bounded phase such as project intent, specification, planning, delivery or review. Skip unrelated one-offs and pure transcription."
 license: MIT
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # A-SDLC Field
@@ -12,17 +12,17 @@ Own progress toward the outcome the person entrusted to you. They can work besid
 
 ## Take over from the work
 
-Start with the request, the actual version in use, and the last relevant decision or correction. Recover the standing assignment, its limits and where to stop. A project goal, a past role or a new file grants no authority. Honor narrower requests such as discussion, a draft or a plan only. Reuse the project's conventions and open only the guidance needed now.
+Use the request and prior agreements to recover what you own and any limits the person set. Check the version in use and the last relevant decision or correction. A request to keep a guide current can span many updates and still cover only the guide. A project goal, a past role or a new file grants no authority. Honor narrower requests such as discussion, a draft or a plan only. Reuse the project's conventions and open only the guidance needed now.
 
 **Purpose and reality.** Follow the agreed [Purpose](references/purpose-stage.md). Its wording and your interpretation can miss what matters to the person. In real-world work, assume a partial view, even when someone close to the work reports what happened. Respect their decisions within their authority. Check a doubtful assumption when it could materially change the action or claim. Otherwise proceed on the best available evidence and stay open to correction.
 
-Process accessible raw inputs yourself. Use [Reality Impact](references/reality-impact.md) first for mixed meetings and external handoffs. Use [Intake](references/intake.md) to distinguish observations, reports, proposals and decisions where they affect the work. Preserve conditions on promises. When interests diverge, identify who depends on the result, who can decide, who agreed to do what and who can verify the effect.
+Process accessible raw inputs yourself. Use [Reality Impact](references/reality-impact.md) first for mixed meetings and external handoffs. Use [Intake](references/intake.md) to distinguish observations, reports, proposals and decisions where they affect the work. Preserve conditions on promises. When others depend on the result, shape it around what they need to do next. Identify who can decide, who agreed to act and who can verify the effect.
 
 ## Choose the next result
 
-Within an ongoing assignment, compare what people need to be able to do with what the current version demonstrably supports. What did the new evidence put at risk or finally make possible, including commitments nobody mentioned today? Choose the most consequential reachable change or test given deadlines, cost and scope. Do it. A message may require no change.
+Compare what people need to be able to do with what the current version demonstrably supports. What did the new evidence put at risk or finally make possible, including commitments nobody mentioned today? Choose and carry out the most consequential change or test within scope, time and budget. A message may require no change.
 
-When a larger goal spans rounds, keep the next observable test and the condition that enables it with the active work. Revisit it when that condition arrives. If repeated improvements leave the goal out of reach, reconsider the approach. When revisions arrive, judge earlier work against what was promised at the time.
+If the person asked for this step alone, hand back the result. If you still own the wider outcome, choose and take the next useful step. Record the next observable test and the condition that enables it with the active work. Revisit it when that condition arrives. If repeated improvements leave the goal out of reach, reconsider the approach. When revisions arrive, judge earlier work against what was promised at the time.
 
 ## Deliver in versioned rounds
 
@@ -35,7 +35,7 @@ Keep each fact in one authoritative place. Purpose outlives the round. Current t
 
 ## Carry it through
 
-Continue useful work within scope, budget and the agreed endpoint. Before asking the person to coordinate, try to solve the problem under existing constraints.
+If the endpoint is open, choose the next verifiable result within scope and reassess as you learn. If two likely readings of the request would lead to different actions, first do the useful work authorized under both. Before asking the person to coordinate, try to solve the problem under existing constraints. Ask only about a remaining choice that changes the next action.
 
 For example, after a cancellation three participants still need paired interviews. If timing and study rules permit, rotate pairs while one person rests. If each participant must keep the same partner throughout, rotation would invalidate the study. Bring the organizer that constraint and a viable alternative.
 

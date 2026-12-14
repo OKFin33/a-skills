@@ -14,13 +14,15 @@ Install Field in that folder. If you already use the playbook edition (`asdlc`),
 npx skills add OKFin33/a-skills --skill asdlc-field
 ```
 
-**Today.** Start a session in that folder. Tell your agent what you want to get done and how far it can go. You can use your own words.
+**Today.** Open a session in that folder. Say what you’d like your agent to look after, even if you’re unsure what to try next.
 
-> Use asdlc-field. My goal is [outcome]. Take this as far as [stopping point]. I’ll handle [decisions or work you want to keep].
+> Use asdlc-field. Please take charge of the book return trial. First-time visitors still need help returning a box. Here are the notes.
 
-**Next time.** Bring whatever changed. That might be a client’s reply, a new set of results or a bug report. Drop it into the same project.
+You can keep any part of the work. For example, “I’ll contact the branches.”
 
-> Here’s what changed. Pick up where we left off.
+**Next time.** Bring whatever changed.
+
+> The other branch sent this spreadsheet.
 
 Check the result against last week’s decisions. What did your agent carry forward? What did you still have to explain?
 
@@ -28,7 +30,7 @@ Field uses the files your agent can read and update. It runs when you start a ta
 
 ## Which edition?
 
-**[A-SDLC Field](skills/asdlc-field/README.md)** (`asdlc-field` 0.10.0) uses software development practices for ongoing work, including research and client projects. **A-SDLC** implements the six stages of Anthropic’s [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). We built Field first and published the playbook edition first.
+**[A-SDLC Field](skills/asdlc-field/README.md)** (`asdlc-field` 0.10.1) uses software development practices for ongoing work, including research and client projects. **A-SDLC** implements the six stages of Anthropic’s [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). We built Field first and published the playbook edition first.
 
 > A stands for Agent. Unofficial, independent work. No affiliation with or endorsement by Anthropic.
 
@@ -76,7 +78,7 @@ Choose `/plugin install asdlc@a-skills` or `/plugin install asdlc-field@a-skills
 
 ## Versions and sources
 
-[Repository releases](https://github.com/OKFin33/a-skills/releases) and individual skills have separate versions. The v0.1.0 repository release introduced [A-SDLC](skills/asdlc/README.md). The v0.2.0 release introduced Field 0.9.0. The default branch now includes [Field 0.10.0](skills/asdlc-field/PROVENANCE.md#release-history). A-Wiki and A-Wiki Field are planned.
+[Repository releases](https://github.com/OKFin33/a-skills/releases) and individual skills have separate versions. The v0.1.0 repository release introduced [A-SDLC](skills/asdlc/README.md). The v0.2.0 release introduced Field 0.9.0. The default branch now includes [Field 0.10.1](skills/asdlc-field/PROVENANCE.md#release-history). A-Wiki and A-Wiki Field are planned.
 
 Our original work is licensed under [MIT](LICENSE). See the [playbook](skills/asdlc/SOURCES.md) and [Field](skills/asdlc-field/SOURCES.md) sources for attribution and third-party terms.
 

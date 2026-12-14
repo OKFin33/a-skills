@@ -12,6 +12,8 @@ Full attribution, pinned upstream commits, and licenses live in [SOURCES.md](SOU
 
 ## Release History
 
+- **0.10.1 (2026-12-14)**. Field distinguishes ongoing responsibility for one part of a project from responsibility for the wider outcome. When the endpoint is open, the agent chooses the next verifiable result within scope. If two interpretations lead to different actions, it first does useful work authorized under both. The examples show how to hand over a guide or an entire trial.
+
 - **0.10.0 (2026-12-14)**. [Purpose](README.md#purpose) gives people control over their participation while the agent owns progress within the assignment. The entry now chooses rounds from the gap between purpose and available evidence. It distinguishes decisions from reports, limits investigation to consequential uncertainty, and keeps a short current handoff. The nine phase and integration guides remain available on demand.
 
 - **0.7.0 (2026-11-17)**: Generalized triggers and artifact terminology from pure software to long-running formal work (keeping software as the default), introduced gap-based sizing, and refined the skill description for clean cold-read triggering without private cross-skill coupling.

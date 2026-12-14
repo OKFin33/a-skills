@@ -1,4 +1,4 @@
-# A-SDLC Field 0.10.0
+# A-SDLC Field 0.10.1
 
 ## Purpose
 
@@ -16,13 +16,19 @@ Open the folder with the work. Use `asdlc-field` through your agent's skill inte
 
 **First visit**
 
-> Our goal is for first-time visitors to return a book box without help. Take the trial through a recommendation on expanding it. Revise the internal guide and check the evidence. Leave the last line to me. I'll handle printing and contact with the branches.
+Start with the work you want your agent to look after. Either request below can stand on its own.
+
+> Please keep the return guide up to date as branch feedback comes in.
+
+> Please take charge of the return trial. We want first-time visitors to return a book box without help. Here are the first observations.
+
+Add any limits that matter to you, such as “I’ll handle printing and contact with the branches.”
 
 **Next visit**
 
 > The other branch sent this spreadsheet. Pick up where we left off.
 
-The agent can check which guide people actually used, separate first visits from repeat visits, and prepare a revised guide or a focused follow-up. If a branch tested the old guide, its results tell you about that version. Testing the new draft remains an open question.
+In either case, the agent can check which guide visitors used and fix a confusing step. If it owns the trial, it can also check whether any first-time visitors tried the revision unaided. If only the old guide was tested, it can prepare the next trial for your branch contact.
 
 For a limited request, say so directly.
 
