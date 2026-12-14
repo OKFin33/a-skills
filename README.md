@@ -2,7 +2,7 @@
 
 You’ve got a project you can’t drop. You’re willing to give it half a day a week. You’d like it out of your head for the other six and a half.
 
-**A-SDLC Field** is a skill for Codex and Claude Code. Your agent works on the project and leaves the files ready for next time, including what you decided, what’s still open and where to pick up.
+**A-SDLC Field** is a skill for Codex and Claude Code. Bring it a client reply, a test result or a rough idea. Your agent can work out what needs to change, do the work you’ve entrusted to it and leave the files ready for next time.
 
 ## Try it on your own project
 
@@ -16,7 +16,7 @@ npx skills add OKFin33/a-skills --skill asdlc-field
 
 **Today.** Start a session in that folder. Tell your agent what you want to get done and how far it can go. You can use your own words.
 
-> Use asdlc-field. My goal is [goal]. Today, [task]. Work from the files here and leave the project ready for next time.
+> Use asdlc-field. My goal is [outcome]. Take this as far as [stopping point]. I’ll handle [decisions or work you want to keep].
 
 **Next time.** Bring whatever changed. That might be a client’s reply, a new set of results or a bug report. Drop it into the same project.
 
@@ -28,7 +28,7 @@ Field uses the files your agent can read and update. It runs when you start a ta
 
 ## Which edition?
 
-**A-SDLC Field** (`asdlc-field` 0.9.0) uses software development practices for ongoing work, including research and client projects. **A-SDLC** implements the six stages of Anthropic’s [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). We built Field first and published the playbook edition first.
+**[A-SDLC Field](skills/asdlc-field/README.md)** (`asdlc-field` 0.10.0) uses software development practices for ongoing work, including research and client projects. **A-SDLC** implements the six stages of Anthropic’s [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). We built Field first and published the playbook edition first.
 
 > A stands for Agent. Unofficial, independent work. No affiliation with or endorsement by Anthropic.
 
@@ -68,6 +68,7 @@ Choose `/plugin install asdlc@a-skills` or `/plugin install asdlc-field@a-skills
 
 | What changed? | Where to start |
 | --- | --- |
+| I have new evidence and no task list. | [Choose the next result](skills/asdlc-field/SKILL.md#choose-the-next-result) by comparing the goal with what people can actually do today. |
 | Someone suggested a new rule. Is it binding yet? | [Intake](skills/asdlc-field/references/intake.md) separates a proposal from an approved change and follows it through affected work. |
 | The project goal stayed the same but this round changed. | Give the project a durable [Purpose](skills/asdlc-field/references/purpose-stage.md) and the round its own [Intent](skills/asdlc-field/references/intent-stage.md). |
 | A small fix turned into a large plan. | [Choose the scope](skills/asdlc-field/SKILL.md). Fix a bounded issue in place, run a small experiment, or plan a full round. [Check the outcome](skills/asdlc-field/references/delivery-stage.md). |
@@ -75,7 +76,7 @@ Choose `/plugin install asdlc@a-skills` or `/plugin install asdlc-field@a-skills
 
 ## Versions and sources
 
-[Repository releases](https://github.com/OKFin33/a-skills/releases) and individual skills have separate versions. The v0.1.0 repository release introduced [A-SDLC](skills/asdlc/README.md). The v0.2.0 package set adds [Field](skills/asdlc-field/README.md). A-Wiki and A-Wiki Field are planned.
+[Repository releases](https://github.com/OKFin33/a-skills/releases) and individual skills have separate versions. The v0.1.0 repository release introduced [A-SDLC](skills/asdlc/README.md). The v0.2.0 release introduced Field 0.9.0. The default branch now includes [Field 0.10.0](skills/asdlc-field/PROVENANCE.md#release-history). A-Wiki and A-Wiki Field are planned.
 
 Our original work is licensed under [MIT](LICENSE). See the [playbook](skills/asdlc/SOURCES.md) and [Field](skills/asdlc-field/SOURCES.md) sources for attribution and third-party terms.
 

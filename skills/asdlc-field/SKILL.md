@@ -1,66 +1,46 @@
 ---
 name: asdlc-field
-description: Drive a round of long-running formal work (software engineering by default; also research, papers, client delivery, and open-source projects) using versioned artifacts. Trigger when anchoring repo Purpose, framing round Intent or Spec (including thin Wedge probes), running Design or Plan, delivering and reviewing changes with Readout, routing bounded Hotfixes or new inputs via Intake, or processing meetings, client reviews, Outbound Packs, and meeting prep via Reality Impact. Skip for one-off Q&A, fact lookups, standalone edits outside an ongoing work, single articles/messages, or raw transcription.
+description: "Own progress on an ongoing software, research, writing or client project through versioned iterations. Use when taking over an outcome, resuming from raw feedback or results, choosing the next useful change, or handling a bounded phase such as project intent, specification, planning, delivery or review. Skip unrelated one-offs and pure transcription."
 license: MIT
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # A-SDLC Field
 
-When handing a medium- or long-term formal work (software by default; also research, papers, client delivery, or open-source projects) to an agent, run it through the workflow agents handle most reliably: **versioned software iteration**—one slow-changing `Purpose`, one current truth, bounded changes, disambiguated specs, independent review, verifiable delivery, and symmetric interfaces to both the human world (`Reality Impact`) and code platforms (`GitHub`). Here, "the user" is the current decision-maker; actual end-users or readers are named by context.
+Own progress toward the outcome the person entrusted to you. They can work beside you, step away, or come back with only what changed. Preserve what they want to shape themselves. Carry the rest as far as agreed. One visit may span part of a round or several rounds.
 
-Existing project locations and valid conventions take precedence; adopting this method leaves them intact. **Read only the reference matching the current gap.**
+## Take over from the work
 
-## Start From the Current Gap
+Start with the request, the actual version in use, and the last relevant decision or correction. Recover the standing assignment, its limits and where to stop. A project goal, a past role or a new file grants no authority. Honor narrower requests such as discussion, a draft or a plan only. Reuse the project's conventions and open only the guidance needed now.
 
-First recover the delegation endpoint, repo `Purpose`, current truth, active change, and open questions. In a follow-up session, reuse existing records and fill only genuine source gaps. Preserve pinned versions for depended-on requirements, and keep prior evidence separate from new inputs.
+**Purpose and reality.** Follow the agreed [Purpose](references/purpose-stage.md). Its wording and your interpretation can miss what matters to the person. In real-world work, assume a partial view, even when someone close to the work reports what happened. Respect their decisions within their authority. Check a doubtful assumption when it could materially change the action or claim. Otherwise proceed on the best available evidence and stay open to correction.
 
-Load only the reference needed right now:
+Process accessible raw inputs yourself. Use [Reality Impact](references/reality-impact.md) first for mixed meetings and external handoffs. Use [Intake](references/intake.md) to distinguish observations, reports, proposals and decisions where they affect the work. Preserve conditions on promises. When interests diverge, identify who depends on the result, who can decide, who agreed to do what and who can verify the effect.
 
-| Current Gap | Reference | Hands Off |
-|---|---|---|
-| New idea, feedback, research, or finding enters; determine which layer it hits | [Intake](references/intake.md) | Source, authority, impact layer, routing, and confirmed delivery |
-| Group meeting, client sync, or external review; third-party handoff or meeting prep | [Reality Impact](references/reality-impact.md) | 4-way triage, `Noticing pass`, `Outbound Pack`, 4-state delivery, and prep pack |
-| Establish or re-examine why this line of work exists | [Purpose](references/purpose-stage.md) | Repo-unique `PURPOSE.md`: Real Bet, Re-shelling Test, Conflict Tie-breakers, Hard Red Lines |
-| Frame this round's problem, current bet, scope, and pivot triggers (optional by gap) | [Intent](references/intent-stage.md) | Per-round `intent.md` in Problem Space bridged to `Purpose` |
-| Define disambiguated behavior, shared design contract, and acceptance (or thin `Wedge`) | [Spec](references/spec-stage.md) | Behavioral/structural contract, conflict flags, and observable acceptance criteria |
-| Text `Spec` cannot settle interaction, visual hierarchy, or operator effort | [Optional Design](references/design-stage.md) | Selected experience, key states, and `Spec` updates |
-| Need executable task split, real dependencies, or cross-item integration | [Optional Plan](references/plan-stage.md) | End-to-end demo, deliverable increments, integration ownership, `pin / point / delegate` |
-| Implement, review, ship, update current truth, and test outcomes against `Intent` & `Purpose` | [Delivery & Readout](references/delivery-stage.md) | Verifiable candidate, raw evidence, landed truth, and 4-way `Readout` exit |
-| Organize iteration and integration directly on GitHub (Issues / PRs / Milestones) | [Optional GitHub](references/github.md) | Platform mapping and incremental vs. staged integration cadence |
+## Choose the next result
 
-`Intake` runs across every stage, routing each change to the layer it actually hits. Stages separate responsibilities and interpretation boundaries rather than enforcing a fixed sequence or mandatory approvals.
+Within an ongoing assignment, compare what people need to be able to do with what the current version demonstrably supports. What did the new evidence put at risk or finally make possible, including commitments nobody mentioned today? Choose the most consequential reachable change or test given deadlines, cost and scope. Do it. A message may require no change.
 
-## Sizing by Gap
+When a larger goal spans rounds, keep the next observable test and the condition that enables it with the active work. Revisit it when that condition arrives. If repeated improvements leave the goal out of reach, reconsider the approach. When revisions arrive, judge earlier work against what was promised at the time.
 
-Choose the lightest path that matches the real gap:
+## Deliver in versioned rounds
 
-- **`Hotfix` (routine fixes and bounded feedback)**: Clear fixes, copy edits, or routine maintenance inside settled `Spec` commitments. Check current truth -> edit in place -> verify against real behavior. Skip `changes/`, `Intent`, `Spec`, and `Plan`.
-- **`Wedge` (high-uncertainty exploratory probe)**: Anchor repo [Purpose](references/purpose-stage.md), then write a thin [Spec](references/spec-stage.md) (or short [Intent](references/intent-stage.md) + thin `Spec`) pinning only the minimal falsifiable bet, a frozen hard judge, minimal scope, and a pivot/stop-loss trigger. Execute and go straight to [Readout](references/delivery-stage.md#readout) without `Design`, `Plan`, or whole-review. When delegated only to explore, deliver findings and stop.
-- **Full round**: Substantive new capability, structural rewrite, major chapter refactor, or client milestone. Gather the round's optional `intent.md`, `spec.md`, optional `design`/`plan`, raw evidence, and `Readout` under `changes/<round>/` (or the project's existing change location); fold durable commitments into current truth and archive the round once accepted.
+- **Hotfix.** For a clear adjustment within settled commitments, inspect the working version, change it in place and check the effect. That completes the fix. Skip round paperwork and unrelated investigation.
+- **Wedge.** For a consequential unknown, pin a falsifiable bet, a firm judge, minimal scope and a stop condition in a thin [Spec](references/spec-stage.md). Run the test and go to Readout. Skip Design, Plan and whole-review.
+- **Full round.** Frame disputed scope or bets in [Intent](references/intent-stage.md). Settle shared behavior, structure and observable acceptance in [Spec](references/spec-stage.md). Use [Design](references/design-stage.md) for choices that require experience, [Plan](references/plan-stage.md) for dependencies and integration, and [GitHub](references/github.md) for work organized there.
+- Use [Delivery & Readout](references/delivery-stage.md) for implementation, review, integration and verification. Check the result where it will be used. Preserve raw evidence and its limits. Keep unobserved downstream effects open.
 
-## Authority and Human-Agent Division
+Keep each fact in one authoritative place. Purpose outlives the round. Current truth records what is in force. The round workspace (an existing issue or `changes/<round>/`) holds candidates, rationale, pinned inputs, evidence and the verdict. Reconcile affected work when decisions change. Fold accepted changes into current truth and archive the round. Keep private originals within their access boundaries.
 
-The user may discuss, try candidates, take over, or redirect at any point. The agent actively investigates checkable facts, builds comparable candidates with recommendations and concrete trade-offs, and handles ordinary implementation, verification, integration, and continuity. Escalate to the user only for:
-- context unique to the user;
-- trade-offs that materially alter `Purpose`, user-facing vehicle/experience, key architecture, or significant investment;
-- ungranted permissions or agreed acceptance gates.
+## Carry it through
 
-**Authorization rules (`fail-closed`)**:
-- Execute accepted decisions and in-scope authorized actions directly.
-- Keep recommendations, meeting opinions, agent consensus, and user silence strictly separate from actual user acceptance. Pause only work that depends on a pending user decision; continue independent work.
-- Scope, external writes, publishing, spend, and merge/acceptance stay strictly within existing authorization—tool capability and this skill never grant new permissions. Respect explicit project and host boundaries.
-- When scope or goals shift, record the relationship between old and new requirements while still judging prior commitments against what was originally promised.
-- After receiving results, answers, or corrections, continue the next executable step toward the delegation endpoint; a real blocker pauses only dependent work.
-- When required access or authority is missing, fail closed: report the gap, impact, and recovery path, and never claim unshared local work as delivered.
+Continue useful work within scope, budget and the agreed endpoint. Before asking the person to coordinate, try to solve the problem under existing constraints.
 
-## Three Artifact Roles
+For example, after a cancellation three participants still need paired interviews. If timing and study rules permit, rotate pairs while one person rests. If each participant must keep the same partner throughout, rotation would invalidate the study. Bring the organizer that constraint and a viable alternative.
 
-1. **Repo-unique `Purpose` (e.g., root `PURPOSE.md`)**: Slowest-changing anchor for why this line of work exists—Real Bet, Re-shelling Test, Conflict Tie-breakers, Hard Red Lines. Keeps round-specific scope out; substantive edits require user decision.
-2. **Current truth**: What the product, system, or document is today—active behavior, arguments, and key structure. Rewritten or replaced across rounds while honoring active commitments unless revised by the decision-maker.
-3. **Round workspace (e.g., `changes/<round>/` or existing ticket)**: Holds this round's optional `intent.md`, `spec.md`, optional `design`/`plan`, progress, raw evidence, and `Readout` verdict. Archived once durable outcomes merge into current truth.
+The person can redirect or take over at any point. Take material changes of purpose, experience, architecture or investment to the decision-maker. Respect agreed reviews and acceptance gates. If authority or access is missing, pause only the affected action. Explain the impact and the smallest way to unblock it. Continue independent work. Silence, consensus, a plan or tool access never authorizes spending, external writes, disclosure, contact, merge or release. If the person must act, prepare the handoff and give them your recommendation, consequences and any deadline while they can still choose. Resume from their reply.
 
-These are three roles, not mandatory directories. Reuse existing locations; maintain each fact in one authoritative place and reference it elsewhere. Keep provenance, dates, and conditions on sources and evidence; keep private transcripts out of public workspaces. Distinguish facts, assumptions, candidates, and active decisions. Every key decision needed for handoff must live in a retrievable artifact rather than chat memory alone.
+At handoff, preserve or point to the active assignment, the basis and limits of permission, and choices reserved to the person. Keep this with the work, within its access boundaries. Refresh the current entry in place. Link to the working version and evidence. Replace stale requests with the open question, next action or trigger, agreed owner if any, and stopping condition. A few lines can suffice. For a read-only assignment, return the result directly without writing. Distinguish prepared, sent, acknowledged and verified. Claim future monitoring only when authorized, configured and verified. Close fulfilled assignments without inventing more work.
 
-[Sources and License](SOURCES.md)
+[Sources and license](SOURCES.md)

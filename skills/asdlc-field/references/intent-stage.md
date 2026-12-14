@@ -4,7 +4,7 @@ Read when starting a round whose problem framing, bet, or boundaries need disamb
 
 ## When to Write, Fold, or Skip
 
-- **Write `changes/<round>/intent.md`**: ambiguous new features, exploratory `Wedge` rounds, messy external inputs, or multi-stakeholder rounds where framing itself is contested.
+- **Write a separate Intent** when the problem, scope or bet needs its own decision, especially for contested work. Use the existing location or `changes/<round>/intent.md`. A focused `Wedge` can go straight to the thin [Spec](spec-stage.md#thin-wedge-mode-high-uncertainty-probes).
 - **Fold into `Spec` (3–5 line opening block)**: straightforward rounds where the problem, vehicle, and bridge to `PURPOSE.md` are already obvious.
 - **Skip entirely**: `Hotfix` changes inside settled `Spec` commitments (edit current truth directly).
 
@@ -23,4 +23,4 @@ Start from [PURPOSE.md](purpose-stage.md), current truth, and reachable evidence
 
 ## Exit Criterion
 
-`Intent` is complete when `changes/<round>/intent.md` states the problem, Current Bet bridged to `PURPOSE.md`, affected audience/systems, scope/exclusions, and pivot/stop-loss triggers, with zero implementation design mixed in and explicit user alignment on contested scope. Hand off to [Spec](spec-stage.md).
+For a separate Intent, make the problem, bet, connection to Purpose, affected audience, scope, exclusions and pivot conditions clear enough to design without guessing. Resolve contested scope with the decision-maker. Keep implementation design in [Spec](spec-stage.md).

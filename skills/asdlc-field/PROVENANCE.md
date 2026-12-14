@@ -12,6 +12,8 @@ Full attribution, pinned upstream commits, and licenses live in [SOURCES.md](SOU
 
 ## Release History
 
+- **0.10.0 (2026-12-14)**. [Purpose](README.md#purpose) gives people control over their participation while the agent owns progress within the assignment. The entry now chooses rounds from the gap between purpose and available evidence. It distinguishes decisions from reports, limits investigation to consequential uncertainty, and keeps a short current handoff. The nine phase and integration guides remain available on demand.
+
 - **0.7.0 (2026-11-17)**: Generalized triggers and artifact terminology from pure software to long-running formal work (keeping software as the default), introduced gap-based sizing, and refined the skill description for clean cold-read triggering without private cross-skill coupling.
 - **0.8.0 (2026-12-02)**: Separated slow-changing project intent from per-round bets and stop-loss triggers, introduced thin `Wedge` exploration alongside in-place `Hotfix` and `changes/<round>/` rounds, closed the loop with `Readout` and vehicle-drift warnings, and folded `Reality Impact` into `references/reality-impact.md` as a symmetric counterpart to `references/github.md`.
 - **0.9.0 (2026-12-06)**: Rewrote as a native English single-source skill under `writing-for-agents` principles and MIT licensing; split the strategy layer cleanly into repo-unique `Purpose` (`PURPOSE.md`) and optional per-round `Intent` (`changes/<round>/intent.md`) before `Spec` (`Purpose -> [Intent] -> Spec -> [Design] -> [Plan] -> Delivery & Readout`); deduplicated sizing and authority rules into `SKILL.md` as a single source of truth; synced upstream Anthropic playbook notes to the 2026-12-05 verification and added symmetric edition routing with `asdlc`.

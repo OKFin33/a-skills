@@ -2,7 +2,7 @@
 
 Read once repo [Purpose](purpose-stage.md) is anchored and—when the round needs Problem Space framing—round [Intent](intent-stage.md) is settled. `Spec` (e.g., `changes/<round>/spec.md`) is the single source of truth for this round's shared behavior, design contract, and observable acceptance criteria; downstream plans reference it rather than duplicating it.
 
-If round `Intent` was skipped because the problem was obvious, open `spec.md` with a **3–5 line Intent block** stating the Current Bet, bridge to `PURPOSE.md`, scope/exclusions, and pivot/stop-loss trigger. If `changes/<round>/intent.md` exists, link to it instead of restating it.
+For a full round, if a separate `Intent` was skipped because the problem was obvious, open `spec.md` with a **3–5 line Intent block** stating the Current Bet, bridge to `PURPOSE.md`, scope/exclusions, and pivot/stop-loss trigger. If `changes/<round>/intent.md` exists, link to it instead of restating it.
 
 ## Thin `Wedge` Mode (High-Uncertainty Probes)
 
@@ -12,7 +12,7 @@ When the round is a small, high-uncertainty experiment meant to test one or two 
 3. **Minimal scope**: the smallest implementation boundary that yields a valid signal.
 4. **Pivot / stop-loss trigger**: what result triggers re-shelling or stopping.
 
-Execute the `Wedge` directly and run [Readout](delivery-stage.md#readout) on real results; skip `Design`, `Plan`, and whole-review.
+When authorized to run the probe, execute the `Wedge` directly and run [Readout](delivery-stage.md#readout) on real results; skip `Design`, `Plan`, and whole-review.
 
 ## Investigate and Shape the Approach
 

@@ -22,7 +22,7 @@ The other editor has the earlier checklist. Even an approved change doesn’t te
 
 ### What happened in our run
 
-We gave two fresh agent conversations the Field skill text, its Intake reference and one handoff each. The proposal run said “Post 2 can be drafted and revised now. Finalization must wait.” The approved run said “Post 2 may be finalized now.” Both kept publication approval separate and flagged the unconfirmed handoff.
+We gave two fresh agent conversations [Field 0.9.0](https://github.com/OKFin33/a-skills/tree/v0.2.0/skills/asdlc-field), its Intake reference and one handoff each. The proposal run said “Post 2 can be drafted and revised now. Finalization must wait.” The approved run said “Post 2 may be finalized now.” Both kept publication approval separate and flagged the unconfirmed handoff.
 
 The five checklist entries are adapted from a real release. The proposal, relative dates and second editor are test conditions. We ran each case once, without a control run. You can try the same inputs with or without Field.
 

@@ -24,7 +24,7 @@ Maintain provenance discipline throughout: record reachable sources, as-of dates
 
 ## 2. Third-Party `Outbound Pack`
 
-**Inspect reality before speaking.** Check the local repo, prior meetings, handoff notes, reachable deployments, and primary public sources first to fill every internal fact. Record dates, versions, and exact paths; separate direct observation from relayed reports, and verify distinct flows (e.g., refresh vs. back-navigation vs. fresh entry) separately. When access is missing, state the unchecked scope and recovery path and proceed on independent work—never ask the user or partner to re-compile internal facts.
+**Check the facts the recipient will rely on.** Use relevant project records, the actual version or another primary source where a gap could change the request or claim. Record dates, versions, and exact paths; separate direct observation from relayed reports, and verify distinct flows (e.g., refresh vs. back-navigation vs. fresh entry) separately. When access is missing, state the unchecked scope and recovery path and proceed on independent work—never ask the user or partner to re-compile internal facts.
 
 Complete locally authorized checks, edits, and drafting directly. When comprehension or execution risk warrants it, run a zero-context target-reader check: supply only original requirements, relevant excerpts, and the draft (no author rationale or process notes) to verify whether the reader can understand and act without ambiguity. Call it an independent test only when an authorized independent reader ran it; otherwise label it self-review with unchecked scope.
 
@@ -41,14 +41,14 @@ Escalate substantive forks in direction, scope, taste, or new external commitmen
 
 Track four states separately with concrete evidence: **produced**, **sent**, **recipient-confirmed**, and **verified live / in-context** (record real delivery-context checks when no live deployment exists). File edits are not delivery; sending is not acceptance.
 
-Maintain one current-state view in the existing work entry: current episode position and delta, single active action, next actions, and external waits (owner, return location, resume trigger). Keep evidence and open conditions inline rather than creating parallel sync directories; log newly discovered deferrals immediately with reopen conditions.
+Refresh the existing work entry with what changed, the next useful action and any external wait (agreed owner, return location and trigger). Replace stale requests, including questions already answered. Link to evidence and prior versions. Keep the current entry short enough to act from without replaying the history.
 
 Before the next meeting or review, assemble a **meeting prep pack** from current state:
 - A concise demoable increment or before/after comparison so absent attendees grasp *problem -> approach -> result*, paired with brief talking points;
-- 2–3 focused confirmation questions anchored to concrete artifacts (skipping settled items);
-- Tactful probes for soft signals or parked items (keeping internal evidence private and presenting only appropriate wording).
+- Only the questions that could still change the work, tied to specific artifacts.
+- A tactful probe if a new signal warrants reopening a parked item. Keep private evidence internal.
 
-After the meeting, feed actual responses back into Section 1 and [Intake](intake.md), and trigger [Readout](delivery-stage.md#readout) to judge whether the current bet still holds.
+Use Section 1 and [Intake](intake.md) for the actual responses. When they supply evidence about results, use [Readout](delivery-stage.md#readout) to judge whether the current bet still holds.
 
 ## Exit Criterion
 

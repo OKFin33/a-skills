@@ -1,7 +1,7 @@
-# A-SDLC Field 0.9.0
+# A-SDLC Field 0.10.0
 interface:
   display_name: "A-SDLC Field"
-  short_description: "Resume a project from its files and new feedback"
-  default_prompt: "Use $asdlc-field to pick up this project from its files. Apply new feedback within the agreed scope, update the work, and flag anything that needs my decision."
+  short_description: "Advance a project from its files and fresh evidence"
+  default_prompt: "Use $asdlc-field to pick up this project from its files and what changed. Take it as far as agreed and leave it ready to continue."
 policy:
   allow_implicit_invocation: true

@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "asdlc-field",
-      "description": "A-SDLC Field (0.9.0) helps you resume a project from its files and turn feedback into the next revision.",
+      "description": "A-SDLC Field (0.10.0) helps your agent pick up ongoing work, choose the next result and deliver it within the agreed scope.",
       "source": "./",
       "strict": false,
       "skills": [
